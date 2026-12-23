@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pak Djenggot Radio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071b16;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: #0d3025;
+  border-bottom: 2px solid #c9a44c;
+}
+
+header h1 {
+  color: #e3c16f;
+  font-size: 30px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #ddd;
+  margin-top: 12px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.section-title {
+  color: #e3c16f;
+  border-bottom: 1px solid #52685d;
+  padding-bottom: 10px;
+}
+
+.station {
+  background: #12372b;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #315343;
+}
+
+.station h3 {
+  margin: 0;
+  color: #e3c16f;
+}
+
+.station p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+button {
+  background: #c9a44c;
+  color: #10251c;
+  border: none;
+  padding: 12px 20px;
+  margin: 5px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e3c16f;
+}
+
+.player {
+  background: #12372b;
+  padding: 22px;
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 25px;
+}
+
+#status {
+  color: #e3c16f;
+  font-size: 14px;
+}
+
+input[type="range"] {
+  width: 80%;
+  accent-color: #c9a44c;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+  font-size: 13px;
+  border-top: 1px solid #315343;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📻 PAK DJENGGOT RADIO</h1>
+  <p>Menemani dengan Ilmu, Menghidupkan Hati.</p>
+</header>
+
+<div class="container">
+
+  <h2 class="section-title">RADIO ISLAM</h2>
+
+  <div class="station">
+    <h3>Radio Tarbiyah Sunnah</h3>
+    <p>Siaran dakwah dan kajian Islam.</p>
+    <button onclick="playStation('tarbiyah')">DENGARKAN</button>
+  </div>
+
+  <div class="station">
+    <h3>Radio Al-Iman</h3>
+    <p>Siaran ilmu dan kajian Islam.</p>
+    <button onclick="playStation('aliman')">DENGARKAN</button>
+  </div>
+
+  <div class="station">
+    <h3>Radio Rodja</h3>
+    <p>Menyajikan ilmu berdasarkan Al-Qur'an dan Sunnah.</p>
+    <button onclick="playStation('rodja')">DENGARKAN</button>
+  </div>
+
+  <div class="station">
+    <h3>Radio Mutiara Qur'an</h3>
+    <p>Menemani dengan lantunan Al-Qur'an.</p>
+    <button onclick="playStation('mutiara')">DENGARKAN</button>
+  </div>
+
+  <div class="player">
+    <h2>PEMUTAR RADIO</h2>
+    <p id="nowPlaying">Belum ada siaran dipilih.</p>
+
+    <button onclick="playRadio()">▶ PUTAR</button>
+    <button onclick="pauseRadio()">⏸ JEDA</button>
+    <button onclick="stopRadio()">⏹ BERHENTI</button>
+    <button onclick="toggleMute()">🔇 MUTE</button>
+
+    <p id="status">Silakan pilih stasiun radio.</p>
+
+    <p>Volume</p>
+    <input type="range" min="0" max="1" step="0.01"
+    value="0.7" oninput="changeVolume(this.value)">
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Pak Djenggot Radio
+  <br>Radio Islam untuk Semua
+</footer>
+
+<audio id="audio"></audio>
+
+<script>
+const streams = {
+  tarbiyah: "https://stream.rcast.net/230559",
+  aliman: "https://radioislamindonesia.com/aliman.mp3",
+  rodja: "https://radioislamindonesia.com/rodja.mp3",
+  mutiara: "https://radioislamindonesia.com/mutiaraquran.mp3"
+};
+
+const names = {
+  tarbiyah: "Radio Tarbiyah Sunnah",
+  aliman: "Radio Al-Iman",
+  rodja: "Radio Rodja",
+  mutiara: "Radio Mutiara Qur'an"
+};
+
+const audio = document.getElementById("audio");
+let selectedStation = "";
+
+function playStation(station) {
+  selectedStation = station;
+  document.getElementById("nowPlaying").textContent =
+    names[station];
+  playRadio();
+}
+
+function playRadio() {
+  if (!selectedStation) {
+    document.getElementById("status").textContent =
+      "Pilih stasiun radio terlebih dahulu.";
+    return;
+  }
+
+  if (audio.src !== streams[selectedStation]) {
+    audio.src = streams[selectedStation];
+  }
+
+  audio.play()
+    .then(() => {
+      document.getElementById("status").textContent =
+        "Sedang memutar siaran.";
+    })
+    .catch(() => {
+      document.getElementById("status").textContent =
+        "Siaran gagal diputar. Silakan coba lagi.";
+    });
+}
+
+function pauseRadio() {
+  audio.pause();
+  document.getElementById("status").textContent =
+    "Siaran dijeda.";
+}
+
+function stopRadio() {
+  audio.pause();
+  audio.src = "";
+  document.getElementById("status").textContent =
+    "Pemutar dihentikan.";
+}
+
+function toggleMute() {
+  audio.muted = !audio.muted;
+  document.querySelector(
+    'button[onclick="toggleMute()"]'
+  ).textContent = audio.muted ? "🔊 UNMUTE" : "🔇 MUTE";
+}
+
+function changeVolume(value) {
+  audio.volume = value;
+  audio.muted = false;
+}
+</script>
+
+</body>
+</html>
