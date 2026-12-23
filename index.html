@@ -49,11 +49,22 @@ header p {
 }
 
 .station {
+  .station-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
   background: #12372b;
-  padding: 18px;
-  margin: 12px 0;
+  padding: 12px 8px;
+  margin: 5px 0;
   border-radius: 10px;
   border: 1px solid #315343;
+  text-align: center;
+  cursor: pointer;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .station h3 {
@@ -200,32 +211,29 @@ footer {
 
   <h2 class="section-title">RADIO ISLAM</h2>
 
-  <div class="station">
+  <div class="station-grid">
+
+  <div class="station" onclick="playStation('tarbiyah')">
     <h3>Radio Tarbiyah Sunnah</h3>
     <p>Siaran dakwah dan kajian Islam.</p>
-    <button onclick="playStation('tarbiyah')">DENGARKAN</button>
   </div>
 
-  <div class="station">
+  <div class="station" onclick="playStation('aliman')">
     <h3>Radio Al-Iman</h3>
     <p>Siaran ilmu dan kajian Islam.</p>
-    <button onclick="playStation('aliman')">DENGARKAN</button>
   </div>
 
-  <div class="station">
+  <div class="station" onclick="playStation('rodja')">
     <h3>Radio Rodja</h3>
     <p>Menyajikan ilmu berdasarkan Al-Qur'an dan Sunnah.</p>
-    <button onclick="playStation('rodja')">DENGARKAN</button>
   </div>
 
-  <div class="station">
+  <div class="station" onclick="playStation('mutiara')">
     <h3>Radio Mutiara Qur'an</h3>
     <p>Menemani dengan lantunan Al-Qur'an.</p>
-    <button onclick="playStation('mutiara')">DENGARKAN</button>
   </div>
 
 </div>
-
 <footer>
   © 2026 Pak Djenggot Radio
   <br>Radio Islam untuk Semua
