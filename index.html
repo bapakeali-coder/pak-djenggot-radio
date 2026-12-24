@@ -295,6 +295,40 @@ footer {
     padding: 12px;
   }
 }
+ .sleep-timer {
+  margin-top: 18px;
+  padding: 15px;
+  background: #12372b;
+  border: 1px solid #315343;
+  border-radius: 12px;
+}
+
+.sleep-timer p:first-child {
+  color: #e3c16f;
+  font-weight: bold;
+}
+
+#sleepDuration {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #c9a44c;
+  background: white;
+  color: #183426;
+  font-size: 14px;
+  margin: 5px;
+}
+
+.sleep-timer button {
+  background: #c9a44c;
+  color: #183426;
+}
+
+#sleepTimerDisplay {
+  color: #e3c16f;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 12px;
+}    
 </style>
 </head>
 
@@ -626,40 +660,7 @@ function cancelSleepTimer() {
   document.getElementById("sleepTimerDisplay").textContent =
     "Timer dibatalkan.";
 }
-  .sleep-timer {
-  margin-top: 18px;
-  padding: 15px;
-  background: #12372b;
-  border: 1px solid #315343;
-  border-radius: 12px;
-}
-
-.sleep-timer p:first-child {
-  color: #e3c16f;
-  font-weight: bold;
-}
-
-#sleepDuration {
-  padding: 9px 12px;
-  border-radius: 8px;
-  border: 1px solid #c9a44c;
-  background: white;
-  color: #183426;
-  font-size: 14px;
-  margin: 5px;
-}
-
-.sleep-timer button {
-  background: #c9a44c;
-  color: #183426;
-}
-
-#sleepTimerDisplay {
-  color: #e3c16f;
-  font-size: 14px;
-  font-weight: bold;
-  margin-top: 12px;
-}
+ 
 </script>
 
 </body>
