@@ -72,6 +72,31 @@ header p {
   border: 2px solid #e3c16f;
   box-shadow: 0 0 8px rgba(227, 193, 111, 0.35);
 }
+    .station {
+  position: relative;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  padding: 3px 7px;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: #c9a44c;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.favorite-btn.is-favorite {
+  color: #e3c16f;
+}
+
+.station h3 {
+  padding-right: 25px;
+}
     .equalizer {
   display: flex;
   justify-content: center;
@@ -316,24 +341,28 @@ footer {
 <div class="station" onclick="playStation('tarbiyah')">
   <h3>Radio Tarbiyah Sunnah</h3>
   <button type="button" class="favorite-btn"
+    data-station="tarbiyah"
     onclick="toggleFavorite(event, 'tarbiyah')">☆</button>
 </div>
 
 <div class="station" onclick="playStation('aliman')">
   <h3>Radio Al-Iman</h3>
   <button type="button" class="favorite-btn"
+    data-station="aliman"
     onclick="toggleFavorite(event, 'aliman')">☆</button>
 </div>
 
 <div class="station" onclick="playStation('rodja')">
   <h3>Radio Rodja</h3>
   <button type="button" class="favorite-btn"
+    data-station="rodja"
     onclick="toggleFavorite(event, 'rodja')">☆</button>
 </div>
 
 <div class="station" onclick="playStation('mutiara')">
   <h3>Radio Mutiara Qur'an</h3>
   <button type="button" class="favorite-btn"
+    data-station="mutiara"
     onclick="toggleFavorite(event, 'mutiara')">☆</button>
 </div>
 
@@ -380,6 +409,54 @@ function playStation(station) {
   playRadio();
 }
 
+  let favoriteStations = [];
+
+try {
+  const savedFavorites = JSON.parse(
+    localStorage.getItem("pakDjenggotFavorites") || "[]"
+  );
+
+  favoriteStations = Array.isArray(savedFavorites)
+    ? savedFavorites
+    : [];
+} catch (error) {
+  favoriteStations = [];
+}
+
+function updateFavoriteButtons() {
+  document.querySelectorAll(".favorite-btn").forEach(button => {
+    const station = button.dataset.station;
+    const active = favoriteStations.includes(station);
+
+    button.textContent = active ? "★" : "☆";
+    button.classList.toggle("is-favorite", active);
+  });
+}
+
+function toggleFavorite(event, station) {
+  event.stopPropagation();
+
+  if (favoriteStations.includes(station)) {
+    favoriteStations = favoriteStations.filter(
+      item => item !== station
+    );
+  } else {
+    favoriteStations.push(station);
+  }
+
+  localStorage.setItem(
+    "pakDjenggotFavorites",
+    JSON.stringify(favoriteStations)
+  );
+
+  updateFavoriteButtons();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", updateFavoriteButtons);
+} else {
+  updateFavoriteButtons();
+}
 function setRadioStatus(message, statusClass) {
   const status = document.getElementById("status");
   status.textContent = message;
