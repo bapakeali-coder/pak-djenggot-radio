@@ -146,10 +146,40 @@ button:hover {
 }
 
 #status {
-  color: #e3c16f;
-  font-size: 14px;
+  display: inline-block;
+  padding: 7px 12px;
+  margin: 10px auto;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ddd;
+  background: #263b31;
+  border: 1px solid #52675b;
 }
 
+#status.status-playing {
+  color: #9cf0b8;
+  background: #163d2d;
+  border-color: #3c9b63;
+}
+
+#status.status-paused {
+  color: #f1d58c;
+  background: #453a1b;
+  border-color: #b89339;
+}
+
+#status.status-stopped {
+  color: #f2aaaa;
+  background: #402525;
+  border-color: #925050;
+}
+
+#status.status-error {
+  color: #ffaaaa;
+  background: #4a2020;
+  border-color: #c45b5b;
+}
 input[type="range"] {
   width: 80%;
   accent-color: #c9a44c;
@@ -329,10 +359,17 @@ function playStation(station) {
   playRadio();
 }
 
+function setRadioStatus(message, statusClass) {
+  const status = document.getElementById("status");
+  status.textContent = message;
+  status.className = statusClass;
+}  
 function playRadio() {
   if (!selectedStation) {
-    document.getElementById("status").textContent =
-      "Pilih stasiun radio terlebih dahulu.";
+    setRadioStatus(
+      "Pilih stasiun radio terlebih dahulu.",
+      ""
+    );
     return;
   }
 
@@ -342,14 +379,18 @@ function playRadio() {
 
   audio.play()
     .then(() => {
-      document.getElementById("status").textContent =
-        "Sedang memutar siaran.";
+      setRadioStatus(
+        "● SEDANG MENGUDARA",
+        "status-playing"
+      );
 
       document.getElementById("equalizer").classList.add("active");
     })
     .catch(() => {
-      document.getElementById("status").textContent =
-        "Siaran gagal diputar. Silakan coba lagi.";
+      setRadioStatus(
+        "Siaran gagal diputar. Silakan coba lagi.",
+        "status-error"
+      );
 
       document.getElementById("equalizer").classList.remove("active");
     });
@@ -359,8 +400,7 @@ function pauseRadio() {
 
   document.getElementById("equalizer").classList.remove("active");
 
-  document.getElementById("status").textContent =
-    "Siaran dijeda.";
+  setRadioStatus("Siaran dijeda.", "status-paused");
 }
 
 function stopRadio() {
@@ -369,10 +409,8 @@ function stopRadio() {
 
   document.getElementById("equalizer").classList.remove("active");
 
-  document.getElementById("status").textContent =
-    "Pemutar dihentikan.";
+  setRadioStatus("Pemutar dihentikan.", "status-stopped");
 }
-
 function toggleMute() {
   audio.muted = !audio.muted;
   document.querySelector(
