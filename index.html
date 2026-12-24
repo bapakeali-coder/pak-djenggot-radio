@@ -67,7 +67,11 @@ header p {
   flex-direction: column;
   justify-content: center;
 }
-
+.station.selected {
+  background: #245b43;
+  border: 2px solid #e3c16f;
+  box-shadow: 0 0 8px rgba(227, 193, 111, 0.35);
+}
 .station h3 {
   margin: 0;
   color: #e3c16f;
@@ -262,8 +266,18 @@ let selectedStation = "";
 
 function playStation(station) {
   selectedStation = station;
+
   document.getElementById("nowPlaying").textContent =
     names[station];
+
+  document.querySelectorAll(".station").forEach(card => {
+    card.classList.remove("selected");
+
+    if (card.getAttribute("onclick") === "playStation('" + station + "')") {
+      card.classList.add("selected");
+    }
+  });
+
   playRadio();
 }
 
