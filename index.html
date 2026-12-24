@@ -356,6 +356,9 @@ function playRadio() {
 }
 function pauseRadio() {
   audio.pause();
+
+  document.getElementById("equalizer").classList.remove("active");
+
   document.getElementById("status").textContent =
     "Siaran dijeda.";
 }
@@ -363,6 +366,9 @@ function pauseRadio() {
 function stopRadio() {
   audio.pause();
   audio.src = "";
+
+  document.getElementById("equalizer").classList.remove("active");
+
   document.getElementById("status").textContent =
     "Pemutar dihentikan.";
 }
