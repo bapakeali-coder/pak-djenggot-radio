@@ -162,6 +162,12 @@ button:hover {
   background: #163d2d;
   border-color: #3c9b63;
 }
+    
+#status.status-connecting {
+  color: #f1d58c;
+  background: #403719;
+  border-color: #c9a44c;
+}
 
 #status.status-paused {
   color: #f1d58c;
@@ -373,26 +379,41 @@ function playRadio() {
     return;
   }
 
-  if (audio.src !== streams[selectedStation]) {
-    audio.src = streams[selectedStation];
+  const station = selectedStation;
+  const equalizer = document.getElementById("equalizer");
+
+  equalizer.classList.remove("active");
+
+  setRadioStatus(
+    "MENGHUBUNGKAN KE " + names[station] + "...",
+    "status-connecting"
+  );
+
+  if (audio.src !== streams[station]) {
+    audio.pause();
+    audio.src = streams[station];
   }
 
   audio.play()
     .then(() => {
+      if (selectedStation !== station) return;
+
       setRadioStatus(
         "● SEDANG MENGUDARA",
         "status-playing"
       );
 
-      document.getElementById("equalizer").classList.add("active");
+      equalizer.classList.add("active");
     })
     .catch(() => {
+      if (selectedStation !== station) return;
+
       setRadioStatus(
         "Siaran gagal diputar. Silakan coba lagi.",
         "status-error"
       );
 
-      document.getElementById("equalizer").classList.remove("active");
+      equalizer.classList.remove("active");
     });
 }
 function pauseRadio() {
