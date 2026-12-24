@@ -452,10 +452,27 @@ function toggleFavorite(event, station) {
   updateFavoriteButtons();
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", updateFavoriteButtons);
-} else {
+function initializeFavoriteRadio() {
   updateFavoriteButtons();
+
+  if (favoriteStations.length > 0) {
+    const firstFavorite = favoriteStations.find(
+      station => names[station]
+    );
+
+    if (firstFavorite) {
+      playStation(firstFavorite);
+    }
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeFavoriteRadio
+  );
+} else {
+  initializeFavoriteRadio();
 }
 function setRadioStatus(message, statusClass) {
   const status = document.getElementById("status");
